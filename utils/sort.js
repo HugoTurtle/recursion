@@ -1,3 +1,13 @@
+export function mergeSort(unsortedArray) {
+    if(unsortedArray.length <= 1) {
+        return unsortedArray
+    }
+    const midIndex = Math.ceil(unsortedArray.length / 2);
+    const leftArray = mergeSort(unsortedArray.slice(0, midIndex));
+    const rightArray = mergeSort(unsortedArray.slice(midIndex));
+
+    return merge(leftArray, rightArray)
+}
 function merge(leftArray,rightArray) {
     let sorted = [];
     let leftIndex = 0;
